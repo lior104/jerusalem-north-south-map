@@ -11,7 +11,7 @@ html,body,#map{height:100%;margin:0}
 #title b{font-size:16px}
 #leg{position:absolute;z-index:1000;bottom:24px;right:10px;background:rgba(255,255,255,.95);padding:8px 12px;font:13px Arial;border:1px solid #888;direction:rtl;line-height:1.6;max-width:430px}
 #leg i{display:inline-block;width:26px;height:0;border-top:4px solid #1f4fd8;vertical-align:middle;margin-left:6px}
-</style></head><body><div id="map"></div>
+.zl .u{display:none}.lbl b{font-size:1.35em!important}</style></head><body><div id="map"></div>
 <div id="title"><b>ירושלים צפון ודרום: הקו הכחול על גבי מפת גושים וחלקות</b><br>צפון: גוש 3932, 7 חלקות (כולל שטח ציבורי 234), 7.0 דונם, 108 יח"ד. דרום: גוש 3936, 15 חלקות (כולל שטחים ציבוריים 76, 173, 244), 15.5 דונם, 164 יח"ד. שני קווים כחולים</div>
 <div id="leg"><i></i>קו כחול (גבול אשכול)<br>מסגרת לבנה עם מספר ומען: חלקות בטבלת "מצב קיים"<br>מספר אפור בלבד: חלקות סמוכות שאינן בטבלה<br>מסגרת כהה יותר: שטח ציבורי (234, 76, 173, 244)<br>1 בניינים על רחוב ירושלים 6-16 · 2 לבונטין 17 ו-19 · 3 יסוד המעלה ולבונטין 11 ו-13 · 4 ירושלים צפון (ירושלים 1-11, זמנסקי 2-10)<br>חלקות 338 (ירושלים 3) ו-285 (לבונטין 15): מחוץ לטבלה, מסומנות באפור<br><small>איור להמחשה, אינו קו כחול מוסמך. גיאומטריה: GovMap (שכבת חלקות), 20.12.2026. תצלום: Esri World Imagery.</small></div>
 <script>
@@ -110,13 +110,13 @@ polys.forEach(p=>{const ll=p.u.map(toLL);
  if(p.k==='N'){L.polygon(ll,{color:'#fff',weight:1,opacity:.7,fillOpacity:0}).addTo(gN);
   L.marker(toLL(cen(p.u)),{opacity:0}).bindTooltip(p.id.split('/')[1],{permanent:true,direction:'center',className:'lbl n'}).addTo(gN);}
  else if(p.k==='M'){const i=info[p.id];const gray=(p.id==='3932/338'||p.id==='3936/285');const pub=['3932/234','3936/76','3936/173','3936/244'].includes(p.id);L.polygon(ll,{color:'#fff',weight:1.5,opacity:.9,fillColor:pub?'#000':(gray?'#999':'#fff'),fillOpacity:pub?.4:(gray?.35:.12)}).addTo(gM);
-  L.marker(toLL(cen(p.u)),{opacity:0}).bindTooltip('<div style=\"font-size:calc(var(--f)*'+(LK[p.id]||[1,0])[0]+');line-height:1.15;transform:rotate('+(LK[p.id]||[1,0])[1]+'deg)\"><b style=\"font-size:1.27em\">'+p.id.split('/')[1]+'</b><br>'+i[0]+'<br>'+i[1]+'</div>',{permanent:true,direction:'center',className:'lbl'}).addTo(gM);ll.forEach(x=>all.push(x));}
+  L.marker(toLL(cen(p.u)),{opacity:0}).bindTooltip('<div style=\"font-size:calc(var(--f)*'+(LK[p.id]||[1,0])[0]+');line-height:1.15;transform:rotate('+(LK[p.id]||[1,0])[1]+'deg)\"><b style=\"font-size:1.27em\">'+p.id.split('/')[1]+'</b><br>'+i[0]+'<br><span class=\"u\">'+i[1]+'</span></div>',{permanent:true,direction:'center',className:'lbl'}).addTo(gM);ll.forEach(x=>all.push(x));}
  else{L.polygon(ll,{color:'#1f4fd8',weight:5,opacity:1,fill:false,lineJoin:'round'}).addTo(gB);}});
 [['4',2090,4250],['1',4200,3400],['3',2160,2800],['2',4300,2750]].forEach(b=>{L.marker(toLL([b[1],b[2]]),{icon:L.divIcon({className:'',html:'<div style="background:#1f4fd8;color:#fff;border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;font:bold 15px Arial;border:2px solid #fff">'+b[0]+'</div>',iconSize:[26,26],iconAnchor:[13,13]})}).addTo(gB);});
-[['רחוב תנחום',3050,4450,-8],['רחוב אחד העם',2130,4700,-90],['רחוב זמנסקי',4420,4600,-90],['רחוב חלוצי יסוד המעלה',2200,2450,-80],['רחוב לבונטין',3756,2125,-8],['רחוב ביל\"ו',4300,2420,-92]].forEach(s=>L.marker(toLL([s[1],s[2]]),{interactive:false,icon:L.divIcon({className:'',iconSize:[0,0],html:'<div style=\"position:absolute;left:0;top:0;transform:translate(-50%,-50%) rotate('+s[3]+'deg);white-space:nowrap;font:bold 16px Arial;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 5px #000\">'+s[0]+'</div>'})}).addTo(map));
+[['רחוב תנחום',3050,4450,-8],['רחוב אחד העם',2130,4700,-90],['רחוב זמנסקי',4420,4600,-90],['רחוב חלוצי יסוד המעלה',2200,2450,-98.6],['רחוב לבונטין',3756,2125,-8],['רחוב ביל\"ו',4300,2420,-92]].forEach(s=>L.marker(toLL([s[1],s[2]]),{interactive:false,icon:L.divIcon({className:'',iconSize:[0,0],html:'<div style=\"position:absolute;left:0;top:0;transform:translate(-50%,-50%) rotate('+s[3]+'deg);white-space:nowrap;font:bold 16px Arial;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 5px #000\">'+s[0]+'</div>'})}).addTo(map));
 [[1900,4750],[1950,2450],[4420,4600],[3756,2125],[4300,2420],[3050,4450]].forEach(s=>all.push(toLL(s)));
 map.fitBounds(L.latLngBounds(all).pad(0.1));
-const setF=()=>{const z=map.getZoom();map.getContainer().style.setProperty('--f',Math.max(5.5,15*0.1695*Math.pow(2,z)/156543)+'px');};map.on('zoomend',setF);setF();
+const setF=()=>{const z=map.getZoom();map.getContainer().style.setProperty('--f',Math.max(9,15*0.1695*Math.pow(2,z)/156543)+'px');};map.on('zoomend',setF);setF();const setZ=()=>{map.getContainer().classList.toggle('zl',map.getZoom()<19.2)};map.on('zoomend',setZ);setZ();
 L.control.layers({'תצלום אוויר':aerial,'מפת רחובות':osm},{'קו כחול':gB,'חלקות בטבלה':gM,'חלקות סמוכות':gN},{collapsed:false,position:'topright'}).addTo(map);
 L.control.scale({imperial:false}).addTo(map);
 </script></body></html>
