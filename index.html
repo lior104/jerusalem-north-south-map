@@ -115,7 +115,7 @@ polys.forEach(p=>{const ll=p.u.map(toLL);
 [['4',2090,4250],['1',4200,3400],['3',2160,2800],['2',4300,2750]].forEach(b=>{L.marker(toLL([b[1],b[2]]),{icon:L.divIcon({className:'',html:'<div style="background:#1f4fd8;color:#fff;border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;font:bold 15px Arial;border:2px solid #fff">'+b[0]+'</div>',iconSize:[26,26],iconAnchor:[13,13]})}).addTo(gB);});
 [['רחוב תנחום',3050,4450,-8],['רחוב אחד העם',2065,4750,-90],['רחוב זמנסקי',4420,4600,-90],['רחוב חלוצי יסוד המעלה',2075,3350,-82],['רחוב לבונטין',3756,2125,-8],['רחוב ביל\"ו',4300,2420,-92]].forEach(s=>L.marker(toLL([s[1],s[2]]),{interactive:false,icon:L.divIcon({className:'',iconSize:[0,0],html:'<div style=\"position:absolute;transform:translate(-50%,-50%) rotate('+s[3]+'deg);white-space:nowrap;font:bold 16px Arial;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 5px #000\">'+s[0]+'</div>'})}).addTo(map));
 map.fitBounds(L.latLngBounds(all).pad(0.2));
-const setF=()=>{const z=map.getZoom();map.getContainer().style.setProperty('--f',Math.max(8,15*0.1695*Math.pow(2,z)/156543)+'px');};map.on('zoomend',setF);setF();
+const setF=()=>{const z=map.getZoom();map.getContainer().style.setProperty('--f',Math.max(5.5,15*0.1695*Math.pow(2,z)/156543)+'px');};map.on('zoomend',setF);setF();
 L.control.layers({'תצלום אוויר':aerial,'מפת רחובות':osm},{'קו כחול':gB,'חלקות בטבלה':gM,'חלקות סמוכות':gN},{collapsed:false,position:'topright'}).addTo(map);
 L.control.scale({imperial:false}).addTo(map);
 </script></body></html>
